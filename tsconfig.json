@@ -15,7 +15,7 @@
     "isolatedModules": true,
     "noEmit": true,
     "jsx": "react-jsx",
-    "types": ["chrome", "vitest/globals"]
+    "types": ["vite/client", "chrome", "vitest/globals"]
   },
   "include": ["src", "tests", "vite.config.ts", "eslint.config.js"]
 }
