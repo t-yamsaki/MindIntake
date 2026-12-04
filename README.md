@@ -45,6 +45,8 @@ ChatGPT / Geminiの「AI tools計測」は、許可した会話ページを現�
 
 ## 主な画面
 
+Dashboard・Daily Report・Optionsの上部には共通ナビがあります。同じタブ内で画面を切り替え、現在の画面を強調表示します。初回同意前のOptionsでは表示しません。ツールバーのPopupは、従来どおり詳細画面を開く入口です。
+
 ### Popup
 
 - 今日の閲覧時間と情報摂取カロリー

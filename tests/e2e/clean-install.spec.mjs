@@ -56,6 +56,6 @@ test("clean install, first-run consent, and extension-owned surfaces", async ({ 
   await dashboard.getByRole("heading", { level: 2, name: "まだ集計データがありません" }).waitFor();
 
   const report = await openExtensionPage("report.html");
-  await report.getByText("Daily Report", { exact: true }).waitFor();
+  await report.locator("header").getByText("Daily Report", { exact: true }).waitFor();
   await report.getByRole("heading", { level: 2, name: "今日の完了済みセッションがまだありません" }).waitFor();
 });

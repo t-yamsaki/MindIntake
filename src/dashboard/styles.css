@@ -42,15 +42,6 @@ button {
   margin-bottom: 20px;
 }
 
-.header-actions {
-  display: flex;
-  gap: 8px;
-}
-
-.header-actions button {
-  padding: 0 14px;
-}
-
 .eyebrow,
 .muted,
 article span,

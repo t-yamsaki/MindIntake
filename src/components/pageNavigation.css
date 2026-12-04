@@ -1,0 +1,38 @@
+.page-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #bed2c5;
+}
+
+.page-navigation a {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  color: #1d5f4a;
+  background: #e6eee9;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.page-navigation a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.page-navigation a[aria-current="page"] {
+  color: #ffffff;
+  background: #1d5f4a;
+}
+
+.page-navigation a:focus-visible {
+  outline: 3px solid #17201b;
+  outline-offset: 3px;
+}

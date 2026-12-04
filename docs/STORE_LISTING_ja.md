@@ -17,6 +17,7 @@ X、YouTube、ユーザーが許可したChatGPT・Gemini、ユーザーが登�
 主な機能:
 
 - 今日の閲覧時間と情報摂取カロリー
+- Dashboard・Daily Report・設定間を同じタブで移動できる共通ナビゲーション
 - サイト別・カテゴリ別の内訳と7日間のDashboard
 - Daily Reportと翌日の情報摂取方針
 - 分類結果の手動修正

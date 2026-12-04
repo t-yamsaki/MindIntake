@@ -4,6 +4,8 @@ Mind Intake v0.1.1が要求する権限、許可のタイミング、処理デ�
 
 ## manifest権限
 
+Dashboard・Daily Report・同意後Optionsの共通ナビは拡張内HTMLへの通常リンクを使い、同一タブ内で移動します。追加のChrome権限や外部通信は使用しません。
+
 | 権限 | 取得時 | 用途 | データ |
 |---|---|---|---|
 | `storage` | インストール | 進行中tracker状態、通知cooldown、最終レポート日の端末内保存 | `chrome.storage.local`のみ。Chrome Syncは不使用 |

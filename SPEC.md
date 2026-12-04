@@ -518,6 +518,8 @@ IndexedDBに以下のobject storeを作成する。
 
 ## 8. UI仕様
 
+Dashboard・Daily Report・同意後のOptionsの上部に、`Dashboard`、`Daily Report`、`Options`の順で共通ナビゲーションを表示する。通常のリンクで同一タブ内を移動し、現在項目は`aria-current="page"`と色で示す。キーボード操作と狭い表示幅に対応し、空状態でも移動できる。初回同意前・同意状態の読み込み中のOptionsには表示しない。Dashboard・Daily Reportは読み込み中・エラー時も導線を維持する。Popupの既存の画面起動方法は維持する。
+
 ## 8.1 Popup
 
 ### 目的

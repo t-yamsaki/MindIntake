@@ -50,6 +50,7 @@ Chromeのversionは `chrome://version/` のGoogle Chrome、OS、Profile Pathを�
 | ID | 操作 | 期待結果 | 必須証跡 |
 |---|---|---|---|
 | INST-01 | `dist`をLoad unpacked | manifest errorがなくservice workerが起動する | Extensions画面 |
+| NAV-01 | 同意前後のOptions、Dashboard、Daily Reportを直接開き、共通ナビで全6方向へ移動する。Tab／Enter操作と狭いウィンドウ幅も確認する | 同意前のOptionsではナビなし。同意後は同じタブで移動でき、現在項目とフォーカスが明確でリンクが欠けない。設定と保存済みデータを維持する | 画面、URL、移動前後のタブ数 |
 | CONSENT-01 | 初回画面で対象を選ばず、XとYouTubeで各1分閲覧してからPopupを開く | 同意前は本文・session・通知を保存しない | Options、Popup、DevTools Application |
 | CONSENT-02 | X、YouTubeを選択して同意 | 選択対象だけONになり、Popupは空状態を表示する | Options、Popup |
 | SITE-X-01 | Xのtimelineとpostを切り替え、別tabへ移動し、windowをblurする | active tabかつforegroundの時間だけ記録し、二重計上しない | PopupとDashboard |
