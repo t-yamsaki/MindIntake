@@ -152,6 +152,8 @@ mind-intake/
 
 ## 5.2 React
 
+- Dashboard・Daily Report・同意後Optionsの画面移動は共通のPageNavigationを使用し、同一タブ内で行う。初回同意前のOptionsに表示しない。Popupの起動導線とは区別する。
+
 - Popup / Dashboard / Report / Options を分離する
 - UIコンポーネントは小さく保つ
 - スコア計算やDB処理をReactコンポーネント内に直接書かない

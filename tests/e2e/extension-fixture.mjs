@@ -59,6 +59,7 @@ export const test = base.extend({
       const openExtensionPage = async relativePath => {
         if (relativePath === "options.html" && !initialOptions.isClosed()) {
           await initialOptions.bringToFront();
+          if (initialOptions.url() !== optionsUrl) await initialOptions.goto(optionsUrl);
           return initialOptions;
         }
         const page = await context.newPage();

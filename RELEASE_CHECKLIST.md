@@ -29,6 +29,8 @@
 
 ## Documentation and manifest
 
+- [ ] 共通ナビで3画面間を同一タブで移動できる。初回同意前のOptionsで非表示、現在項目・キーボード・狭い表示幅・保存データ維持を確認（`NAV-01`）
+
 - [ ] `LICENSE`はApache-2.0全文、`NOTICE`の著作権者・年を確認
 - [ ] README・package metadata・名称／ロゴ利用方針が一致し、コードの有料再配布を制限していない
 - [ ] 実行時依存更新後に`npm ci`と`npm run licenses:update`を実行し、第三者ライセンス表示を確認

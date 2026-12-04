@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { CategoryCorrection } from "../components/CategoryCorrection";
+import { PageNavigation } from "../components/PageNavigation";
 import { findDuplicateClassificationRule } from "../core/classifier/customClassificationRules";
 import { createRuleFromFeedbackSuggestion } from "../core/feedback/feedbackReview";
 import { formatDuration } from "../core/reporting/dailyBrowsingSummary";
@@ -24,14 +25,6 @@ const formatMinutes = (value: number): string => `${Math.round(value)}分`;
 
 const maxCalorie = (summaries: DailySummary[]): number =>
   Math.max(1, ...summaries.map((summary) => summary.totalMindCalorie));
-
-const openPage = (path: string): void => {
-  chrome.tabs.create({ url: chrome.runtime.getURL(path) });
-};
-
-const openOptions = (): void => {
-  chrome.runtime.openOptionsPage();
-};
 
 const categoryList = (categories: string[] | undefined): string =>
   categories && categories.length > 0
@@ -328,6 +321,7 @@ export const DashboardApp = () => {
   if (state.status === "loading") {
     return (
       <main className="dashboard-shell">
+        <PageNavigation current="dashboard" />
         <p className="eyebrow">Dashboard</p>
         <h1>読み込み中</h1>
       </main>
@@ -337,6 +331,7 @@ export const DashboardApp = () => {
   if (state.status === "error") {
     return (
       <main className="dashboard-shell">
+        <PageNavigation current="dashboard" />
         <p className="eyebrow">Dashboard</p>
         <h1>取得失敗</h1>
         <p className="muted">{state.message}</p>
@@ -351,19 +346,12 @@ export const DashboardApp = () => {
 
   return (
     <main className="dashboard-shell">
+      <PageNavigation current="dashboard" />
       <header className="dashboard-header">
         <div>
           <p className="eyebrow">Dashboard</p>
           <h1>Mind Intake</h1>
           <p className="muted">過去7日分の情報摂取をまとめて確認できます。</p>
-        </div>
-        <div className="header-actions">
-          <button type="button" onClick={() => openPage("report.html")}>
-            Daily Report
-          </button>
-          <button className="secondary-button" type="button" onClick={openOptions}>
-            Options
-          </button>
         </div>
       </header>
 

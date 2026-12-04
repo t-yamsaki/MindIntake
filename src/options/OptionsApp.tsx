@@ -1,4 +1,5 @@
 import { useEffect, useState, type ChangeEvent } from "react";
+import { PageNavigation } from "../components/PageNavigation";
 import { classifyContent } from "../core/classifier/classifyContent";
 import {
   createUserClassificationRule,
@@ -846,6 +847,7 @@ export const OptionsApp = () => {
 
   return (
     <main className="options-shell">
+      <PageNavigation current="options" />
       <header>
         <p className="eyebrow">Options</p>
         <h1>Mind Intake</h1>

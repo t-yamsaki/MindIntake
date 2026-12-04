@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { CategoryCorrection } from "../components/CategoryCorrection";
+import { PageNavigation } from "../components/PageNavigation";
 import { latestClassification } from "../core/feedback/classificationFeedback";
 import { formatDuration } from "../core/reporting/dailyBrowsingSummary";
 import { getOrGenerateDailySummary } from "../core/reporting/generateDailySummary";
@@ -172,6 +173,7 @@ export const DailyReportApp = () => {
   if (state.status === "loading") {
     return (
       <main className="report-shell">
+        <PageNavigation current="report" />
         <p className="eyebrow">Daily Report</p>
         <h1>読み込み中</h1>
       </main>
@@ -181,6 +183,7 @@ export const DailyReportApp = () => {
   if (state.status === "error") {
     return (
       <main className="report-shell">
+        <PageNavigation current="report" />
         <p className="eyebrow">Daily Report</p>
         <h1>取得失敗</h1>
         <p className="muted">{state.message}</p>
@@ -193,6 +196,7 @@ export const DailyReportApp = () => {
 
   return (
     <main className="report-shell">
+      <PageNavigation current="report" />
       <header className="report-header">
         <p className="eyebrow">Daily Report</p>
         <h1>{summary.date}</h1>

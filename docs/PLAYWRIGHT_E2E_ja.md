@@ -37,6 +37,7 @@ Inspector停止中も時間は進みます。閲覧秒数の上限に関する�
 | clean install | MV3起動、同意前の非計測、同意保存、4画面の空状態 |
 | settings and data | 計測設定保存、ルール・preview、backup/import、活動削除、全reset |
 | popup buttons | PopupのボタンからDashboard・Report・Optionsを開く |
+| shared navigation | 3画面間の全6方向の同一タブ遷移、現在項目、初回同意前の非表示、空状態、設定と活動データの維持、キーボード操作、320px表示 |
 | real content script | 固定YouTubeの抽出→分類→保存、対象外タブで停止、保存データ最小化、3画面の時間・カロリー整合 |
 | toggles | All tracking・YouTubeのOFF／ONの保持、実際の計測・分類の停止／再開 |
 | direct messages | X / TwitterのDM一覧・会話URLの非収集、DMパネルとメタデータの分類への非混入、公開投稿なし時の非抽出、SPA遷移の停止・再開、偽装snapshotのbackground拒否。実サービスのDOM検証は手動 |
