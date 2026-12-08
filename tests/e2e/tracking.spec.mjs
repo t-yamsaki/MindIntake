@@ -70,10 +70,13 @@ test("popup buttons open Dashboard, Daily Report and Options", async ({ extensio
   await expect(options.getByRole("heading", { name: "Tracking targets", exact: true })).toBeVisible();
 });
 
-test("real content script records learning content and consistent daily totals", async ({ extension }) => {
+test("real content script records learning content and consistent daily totals", async ({ extension }, testInfo) => {
   const { context, serviceWorker: worker, openExtensionPage } = extension;
   await enableYoutube(extension);
   await installPages(context);
+  // A report opened before browsing must not permanently cache the empty day.
+  const report = await openExtensionPage("report.html");
+  await expect(report.getByRole("heading", { name: "今日の完了済みセッションがまだありません", exact: true })).toBeVisible();
   const video = await context.newPage();
   await video.goto(videoUrl);
   await expect(video).toHaveTitle("TypeScript 入門 解説 チュートリアル - E2E");
@@ -99,7 +102,16 @@ test("real content script records learning content and consistent daily totals",
   expect(snapshots.length).toBeGreaterThan(0);
   expect(JSON.stringify(snapshots)).not.toContain("TypeScript 入門");
 
-  // Open only after completing the session, so each screen represents the same settled day.
+  // Reload before opening Popup/Dashboard: another surface must not refresh the
+  // stored summary on behalf of the report and hide this regression.
+  await report.bringToFront();
+  await report.reload();
+  const reportTime = report.locator("article").filter({ has: report.locator("span").getByText("閲覧時間", { exact: true }) }).locator("strong");
+  await expect(reportTime).toHaveText(`${total}秒`);
+  await expect(report.getByText("今日の完了済みセッションがまだありません", { exact: true })).toHaveCount(0);
+  await report.screenshot({ path: testInfo.outputPath("report-after-session.png") });
+
+  // Each screen now represents the same settled day.
   const popup = await openExtensionPage("popup.html");
   const popupTime = popup.getByRole("region", { name: "今日の閲覧時間", exact: true })
     .locator("div").filter({ has: popup.getByText("閲覧時間", { exact: true }) }).locator("strong");

@@ -2,7 +2,6 @@ import {
   getBrowsingSessionsByStartedAtRange,
   getClassificationFeedbackBySessionIds,
   getClassificationsByCreatedAtRange,
-  getDailySummary,
   saveDailySummary
 } from "../storage/repositories";
 import { getLocalDayRange } from "../time/localDate";
@@ -39,14 +38,7 @@ export const generateDailySummary = async (date: Date = new Date()): Promise<Dai
   return summary;
 };
 
-export const getOrGenerateDailySummary = async (date: Date = new Date()) => {
-  const dateKey = toLocalDateKey(date);
-  const existing = await getDailySummary(dateKey);
-
-  if (existing) {
-    return existing;
-  }
-
-  await generateDailySummary(date);
-  return getDailySummary(dateKey);
-};
+// Saved summaries are derived data, not immutable snapshots. Sessions and
+// feedback can arrive after the first view, including for a previous day.
+export const getOrGenerateDailySummary = (date: Date = new Date()): Promise<DailySummary> =>
+  generateDailySummary(date);
